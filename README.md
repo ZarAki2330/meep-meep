@@ -10,13 +10,20 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white" alt="Expo" />
-  <img src="https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react&logoColor=black" alt="React Native" />
-  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/100%25-hors--ligne-2ea44f" alt="Hors-ligne" />
-  <img src="https://img.shields.io/badge/Accessibilit%C3%A9-WCAG%20AA-2ea44f" alt="Accessibilité" />
-  <img src="https://img.shields.io/badge/catalogue-428%20jeux-7a5195" alt="Catalogue" />
+  <a href="https://github.com/ZarAki2330/meep-meep/actions/workflows/ci.yml"><img src="https://github.com/ZarAki2330/meep-meep/actions/workflows/ci.yml/badge.svg" alt="Vérification automatique" /></a>
+  <img src="https://img.shields.io/badge/Expo-SDK%2054-7A5195?style=flat-square&labelColor=241F1C&logo=expo&logoColor=white" alt="Expo SDK 54" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-7A5195?style=flat-square&labelColor=241F1C&logo=typescript&logoColor=white" alt="TypeScript strict" />
+  <img src="https://img.shields.io/badge/SQLite-local-7A5195?style=flat-square&labelColor=241F1C&logo=sqlite&logoColor=white" alt="SQLite local" />
+  <img src="https://img.shields.io/badge/catalogue-428%20jeux-E8A33D?style=flat-square&labelColor=241F1C" alt="Catalogue de 428 jeux" />
+  <img src="https://img.shields.io/badge/100%25-hors--ligne-198664?style=flat-square&labelColor=241F1C" alt="100 % hors ligne" />
+  <img src="https://img.shields.io/badge/accessibilit%C3%A9-WCAG%20AA-198664?style=flat-square&labelColor=241F1C" alt="Accessibilité WCAG AA" />
+</p>
+
+<p align="center">
+  <a href="#fonctionnalités"><b>Fonctionnalités</b></a> ·
+  <a href="#lancer-le-projet"><b>Lancer le projet</b></a> ·
+  <a href="#le-catalogue"><b>Le catalogue</b></a> ·
+  <a href="#licence"><b>Licence</b></a>
 </p>
 
 ## Fonctionnalités
