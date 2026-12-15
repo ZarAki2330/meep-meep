@@ -2,7 +2,7 @@
 // La bibliothèque « tout prêt » à afficher : le catalogue distant fusionné avec
 // celle livrée dans l'app.
 //
-// Deux mémoires se superposent, et c'est voulu. `lib/catalogue` conserve le
+// Deux mémoires se superposent, et c'est voulu. `db/catalogue-distant` conserve le
 // catalogue analysé pour toute la session, partagé avec le contexte des jeux.
 // Ici on conserve en plus le résultat de la *fusion*, parce que celle-ci trie
 // 428 entrées avec `localeCompare` — quelques milliers de comparaisons Intl,
@@ -12,11 +12,25 @@ import { useEffect, useState } from "react";
 
 import { BIBLIOTHEQUE } from "@/data/bibliotheque";
 import { type Jeu } from "@/data/jeux";
-import { catalogueEnCache, fusionnerBibliotheque, rafraichirCatalogue } from "@/lib/catalogue";
+import { catalogueEnCache, rafraichirCatalogue } from "@/db/catalogue-distant";
+import { fusionnerBibliotheque } from "@/lib/catalogue";
 
 // La liste fusionnée et triée, conservée entre les montages et partagée par tous
 // les écrans. Null tant qu'aucun catalogue distant n'a encore été lu.
 let catalogueMemoire: Jeu[] | null = null;
+// Le catalogue brut dont `catalogueMemoire` est la fusion. Le rafraîchissement
+// renvoie le même tableau à chaque ouverture de l'écran pendant toute la
+// session : on le reconnaît ici pour ne pas refusionner ni retrier pour rien.
+let sourceMemoire: Jeu[] | null = null;
+
+/** La fusion de `donnees`, calculée une seule fois par catalogue brut. */
+function fusionMemorisee(donnees: Jeu[]): Jeu[] {
+  if (donnees !== sourceMemoire || catalogueMemoire === null) {
+    catalogueMemoire = fusionnerBibliotheque(donnees);
+    sourceMemoire = donnees;
+  }
+  return catalogueMemoire;
+}
 
 // Lecture du cache amorcée une seule fois, et partagée : deux écrans qui
 // s'ouvrent coup sur coup attendent la même promesse au lieu de déclencher deux
@@ -27,7 +41,7 @@ function amorcer(): Promise<void> {
   if (!amorce) {
     amorce = catalogueEnCache()
       .then((c) => {
-        if (c.length) catalogueMemoire = fusionnerBibliotheque(c);
+        if (c.length) fusionMemorisee(c);
       })
       .catch(() => {});
   }
@@ -52,8 +66,7 @@ export function useBibliotheque(): { liste: Jeu[]; chargement: boolean } {
 
     const appliquer = (donnees: Jeu[]) => {
       if (!donnees.length) return;
-      const fusion = fusionnerBibliotheque(donnees);
-      catalogueMemoire = fusion;
+      const fusion = fusionMemorisee(donnees);
       if (actif) setListe(fusion);
     };
 
@@ -68,8 +81,9 @@ export function useBibliotheque(): { liste: Jeu[]; chargement: boolean } {
     }
 
     // Puis une mise à jour en arrière-plan, sans bloquer l'affichage. La
-    // fonction ne déclenche qu'une requête par session et renvoie directement
-    // le catalogue frais, ou null s'il n'a pas changé.
+    // fonction ne déclenche qu'une requête réussie par session et renvoie
+    // directement le catalogue frais, ou null s'il n'a pas changé. Le même
+    // tableau revient à chaque ouverture : `fusionMemorisee` le reconnaît.
     rafraichirCatalogue()
       .then((frais) => {
         if (frais) appliquer(frais);

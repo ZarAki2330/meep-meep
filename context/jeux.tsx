@@ -15,7 +15,7 @@ import {
 } from "react";
 
 import { type Jeu } from "@/data/jeux";
-import { catalogueEnCache, rafraichirCatalogue } from "@/lib/catalogue";
+import { catalogueEnCache, rafraichirCatalogue } from "@/db/catalogue-distant";
 import { definirFavori, listerFavoris } from "@/db/favoris";
 import {
   amorcerBibliotheque,
