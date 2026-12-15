@@ -46,7 +46,7 @@
 |---|---|
 | `app/` | Les écrans (*expo-router*) : accueil, fiche d'un jeu, écrans de partie, historique… |
 | `components/` | Composants réutilisables (visuels, avatars, dialogues…) |
-| `db/` | La base locale *SQLite* (jeux, parties, favoris, parties en cours) |
+| `db/` | La base locale *SQLite* (jeux, parties, favoris, parties en cours) et le catalogue distant mis en cache |
 | `data/` | Les types et la bibliothèque de départ |
 | `lib/` | La logique métier (score, catalogue, regroupement, parsing…) |
 | `hooks/` · `context/` | État partagé et hooks |
